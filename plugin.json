@@ -1,0 +1,18 @@
+{
+  "name": "conversation-forker",
+  "displayName": "Conversation Forker",
+  "description": "Fork any Antigravity conversation from any turn into a new in-project conversation with inherited memory, interactive timeline UI, and persistent fork lineage.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Sereneoned",
+    "url": "https://github.com/Sereneoned"
+  },
+  "homepage": "https://github.com/Sereneoned/antigravity-conversation-forker",
+  "repository": "https://github.com/Sereneoned/antigravity-conversation-forker",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "打开 Conversation Forker 面板，选择当前对话的某个轮次分叉到新对话",
+    "把当前对话截至上一轮的完整记忆分叉出去，准备尝试另一种实现方案",
+    "列出我最近的分叉记录和已保存的会话快照"
+  ]
+}
