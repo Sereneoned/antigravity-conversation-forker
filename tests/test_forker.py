@@ -5,6 +5,7 @@ from __future__ import annotations
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -466,13 +467,38 @@ class TestConversationForker(unittest.TestCase):
         raw = html_path.read_text(encoding="utf-8")
         size_bytes = html_path.stat().st_size
         self.assertLess(size_bytes, 1_000_000, "UI bundle should stay well under 1 MiB")
-        self.assertIn("<style>", raw)
-        self.assertIn("<script>", raw)
+        self.assertEqual(raw.count("<style>"), 1)
+        self.assertEqual(raw.count("</style>"), 1)
+        self.assertEqual(raw.count("<script>"), 1)
+        self.assertEqual(raw.count("</script>"), 1)
+        self.assertNotIn("<!-- __INLINE_", raw)
         self.assertIn("com.google.antigravity/message", raw)
         self.assertIn("com.google.antigravity/toggle-aux-pane", raw)
         self.assertIsNone(re.search(r"<script[^>]+src\s*=", raw, re.I))
         self.assertIsNone(re.search(r"<link[^>]+href\s*=\s*[\"']https?://", raw, re.I))
         self.assertNotIn("localStorage", raw)
+
+        script_start = raw.index("<script>") + len("<script>")
+        script_end = raw.index("</script>", script_start)
+        script_body = raw[script_start:script_end]
+        self.assertNotIn("<!doctype", script_body.lower())
+
+        node_bin = shutil.which("node")
+        if node_bin:
+            with tempfile.TemporaryDirectory() as tmp:
+                js_path = Path(tmp) / "bundle.js"
+                js_path.write_text(script_body, encoding="utf-8")
+                chk = subprocess.run(
+                    [node_bin, "--check", str(js_path)],
+                    capture_output=True,
+                    text=True,
+                    timeout=15,
+                )
+                self.assertEqual(
+                    chk.returncode,
+                    0,
+                    f"Inline <script> syntax check failed:\n{chk.stderr}",
+                )
 
 
 if __name__ == "__main__":

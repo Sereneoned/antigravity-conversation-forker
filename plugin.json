@@ -2,7 +2,7 @@
   "name": "conversation-forker",
   "displayName": "Conversation Forker",
   "description": "Fork any Antigravity conversation from any turn into a new in-project conversation with inherited memory, interactive timeline UI, and persistent fork lineage.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Sereneoned",
     "url": "https://github.com/Sereneoned"
